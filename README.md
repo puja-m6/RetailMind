@@ -1181,3 +1181,131 @@ Day 13 successfully upgraded RetailMind's NLP capability from TF-IDF-based senti
 
 DistilBERT achieved **90.25% sentiment accuracy**, improving on the Day 12 baseline by **3.07 percentage points**. The same NLP increment also added a support-ticket router with **79.00% overall accuracy**, extending RetailMind from review analysis into automated customer-support triage.
 
+## Day 14 - LLM Review Summaries & Support Chatbot
+
+This increment introduces RetailMind's first LLM-powered assistant module using Google Gemini. The module summarizes customer review themes and provides a grounded customer-support chatbot with conversation history.
+
+### Review Theme Summarization
+
+Day 14 uses a small batch of **8 Amazon product reviews** from the existing review dataset.
+
+The reviews are sent to Gemini with a prompt that asks for a concise summary of the main positive and negative customer themes without inventing information.
+
+The generated summary identified themes across multiple product types:
+
+#### Music & Soundtracks
+
+- **Positive:** Customers praised powerful and uplifting vocals, beautiful and emotional compositions, and high replay value.
+- **Negative:** One review noted distracting sound effects, particularly guitar fretting, that reduced enjoyment of the songs.
+
+#### Battery Chargers
+
+- **Positive:** Reviewers appreciated the convenient physical design and reported that the product initially worked well.
+- **Negative:** Customers reported poor battery longevity, including batteries failing to hold a charge after roughly a year and performing worse than competing alternatives.
+
+#### VCR / DVD Combo Players
+
+- **Positive:** Customers described the unit as well-built, stylish, easy to set up, and useful for transitioning away from VHS without expensive equipment.
+- **Negative:** The main complaint was durability. Several users reported DVD-player failures around the one-year mark, including "incorrect disc" errors. Other issues included DVD-menu navigation and missing features such as a universal remote or progressive scan.
+
+The review summary is displayed directly in the notebook and saved as:
+
+`models/day14_assistant_outputs/review_summary.txt`
+
+### Google Gemini Integration
+
+The assistant uses the **Google Gemini API** as the LLM provider.
+
+The API key is entered using a hidden input rather than being hard-coded into the notebook. After the demo, the key is removed from the active Python environment.
+
+### Grounded Retail Support Assistant
+
+The chatbot is grounded using two local resources:
+
+`data/support/product_metadata.json`
+
+`data/support/product_policy.txt`
+
+The support prompt instructs Gemini to:
+
+- answer only from the supplied product metadata and policy
+- remain concise, helpful, and professional
+- avoid inventing prices, policies, order status, or guarantees
+- refer the customer to human support when the required information is not available
+
+### Conversation History
+
+The chatbot stores each customer and assistant message in `conversation_history`.
+
+This allows later questions to include the previous conversation rather than treating every message as an isolated request.
+
+### Support Chatbot Demonstration
+
+The completed notebook produced the following grounded responses.
+
+**Customer:** How long do I have to return a product?
+
+**RetailMind Support Assistant:** A product can be returned within **30 days of delivery**, provided it is unused and in its original condition. Damaged or defective products must be reported within **7 days of delivery** for replacement or refund review.
+
+**Customer:** How long can the refund take after approval?
+
+**RetailMind Support Assistant:** Refund processing may take **5-7 business days after approval**. Approved refunds are sent to the customer's original payment method.
+
+These answers match the supplied RetailMind support policy rather than relying on unsupported model knowledge.
+
+### Saved Artifacts
+
+The review summary is saved as:
+
+`models/day14_assistant_outputs/review_summary.txt`
+
+The chatbot conversation is saved as:
+
+`models/day14_assistant_outputs/chatbot_demo.json`
+
+The assistant manifest is saved as:
+
+`models/day14_assistant_manifest.json`
+
+The notebook verified all three artifacts successfully.
+
+### Connection to Earlier Increments
+
+Day 12 introduced classical NLP sentiment analysis with TF-IDF and Logistic Regression.
+
+Day 13 upgraded text intelligence using a transformer-based sentiment model and support-ticket routing.
+
+Day 14 moves RetailMind from text classification into **generative AI**, adding review summarization and an interactive support assistant that uses business context and conversation history.
+
+### Business Value
+
+The review summarization capability can reduce the time required to inspect large quantities of customer feedback by converting multiple reviews into concise product themes.
+
+The support assistant provides a foundation for automating repetitive policy questions such as:
+
+- return eligibility
+- defective-product reporting
+- shipping expectations
+- refund processing timelines
+- general product-support questions
+
+Grounding the assistant in RetailMind policy helps reduce unsupported responses while conversation history creates a more natural customer-support experience.
+
+### Limitations and Open Blockers
+
+The current prototype summarizes only a small review batch and uses static product metadata and support-policy files.
+
+A production version would need:
+
+- product-level grouping of reviews before summarization
+- live product and inventory metadata
+- authenticated order information for order-specific questions
+- stronger retrieval/grounding over larger policy documents
+- monitoring for hallucinations and unsupported responses
+- API error handling for temporary service errors such as high-demand responses
+
+### Day 14 Conclusion
+
+Day 14 successfully created RetailMind's first LLM-powered assistant module using Google Gemini.
+
+The module produced a concise multi-review customer-theme summary, answered return and refund questions from grounded RetailMind policy, retained conversation history, and persisted the summary, chatbot conversation, and assistant manifest as reusable project artifacts.

@@ -1,0 +1,12 @@
+{
+  "product_name": "RetailMind Demo Product",
+  "category": "Retail product",
+  "availability": "In stock",
+  "support_topics": [
+    "product information",
+    "delivery",
+    "returns",
+    "refunds",
+    "damaged or defective products"
+  ]
+}

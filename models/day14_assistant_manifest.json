@@ -1,0 +1,9 @@
+{
+  "module": "RetailMind Assistant",
+  "llm_provider": "Google Gemini",
+  "llm_model": "gemini-3.8-flash",
+  "summarized_reviews": 8,
+  "chat_messages": 9,
+  "summary_file": "models/day14_assistant_outputs/review_summary.txt",
+  "chat_demo": "models/day14_assistant_outputs/chatbot_demo.json"
+}

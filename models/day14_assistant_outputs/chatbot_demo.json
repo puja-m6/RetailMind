@@ -1,0 +1,38 @@
+[
+  {
+    "role": "user",
+    "content": "How long do I have to return a product?"
+  },
+  {
+    "role": "user",
+    "content": "How long do I have to return a product?"
+  },
+  {
+    "role": "assistant",
+    "content": "You can return a product within 30 days of delivery, provided it is unused and in its original condition. \n\nIf the product is damaged or defective, please report it within 7 days of delivery for a replacement or refund review."
+  },
+  {
+    "role": "user",
+    "content": "How long can the refund take after approval?"
+  },
+  {
+    "role": "user",
+    "content": "How long do I have to return a product?"
+  },
+  {
+    "role": "user",
+    "content": "How long do I have to return a product?"
+  },
+  {
+    "role": "assistant",
+    "content": "You can return a product within 30 days of delivery, provided it is unused and in its original condition. \n\nIf the item is damaged or defective, it must be reported within 7 days of delivery for a replacement or refund review."
+  },
+  {
+    "role": "user",
+    "content": "How long can the refund take after approval?"
+  },
+  {
+    "role": "assistant",
+    "content": "Refund processing may take 5-7 business days after approval. Approved refunds will be sent to your original payment method."
+  }
+]
