@@ -1,0 +1,14 @@
+{
+  "module": "RetailMind Marketing Image Generator",
+  "framework": "TensorFlow / Keras / KerasCV",
+  "model": "KerasCV StableDiffusion (v1 family)",
+  "category": "Retail product",
+  "prompt": "Retail product, premium retail advertising, clean modern brand aesthetic, photorealistic product photography, minimal studio scene, soft professional lighting, elegant neutral background, centered product, commercial marketing image",
+  "negative_prompt": "blurry, low quality, distorted, duplicate objects, text, watermark, logo, cluttered background",
+  "guidance_scale": 7.5,
+  "seed": 42,
+  "image_size": "512x512",
+  "num_steps": 25,
+  "approved_asset": "models/day15_marketing_outputs/marketing_asset_seed42.png",
+  "prompt_library": "models/day15_marketing_outputs/prompt_library.json"
+}

@@ -1309,3 +1309,159 @@ A production version would need:
 Day 14 successfully created RetailMind's first LLM-powered assistant module using Google Gemini.
 
 The module produced a concise multi-review customer-theme summary, answered return and refund questions from grounded RetailMind policy, retained conversation history, and persisted the summary, chatbot conversation, and assistant manifest as reusable project artifacts.
+
+## Day 15 - Stable Diffusion Marketing Imagery
+
+This increment adds generative marketing imagery to RetailMind using a pretrained Stable Diffusion model with the TensorFlow/Keras stack.
+
+### Objective
+
+The goal of Day 15 was to generate a reusable retail marketing asset from a product-oriented prompt while controlling image quality and reproducibility.
+
+The workflow covers:
+
+- pretrained Stable Diffusion image generation
+- metadata-based prompt construction
+- negative prompting
+- classifier-free guidance
+- fixed-seed reproducibility
+- reusable campaign prompt templates
+- a packaged creative generation function
+
+### TensorFlow / Keras Implementation
+
+The final experiment uses the TensorFlow/Keras implementation of Stable Diffusion through KerasCV and was executed on a Google Colab T4 GPU runtime.
+
+Mixed precision was used to reduce GPU-memory requirements during generation.
+
+### Metadata-Based Prompt Design
+
+The marketing prompt is constructed from three components:
+
+`category + style + setting`
+
+The final prompt uses a retail-product category with a premium advertising style and a clean studio setting.
+
+The prompt emphasizes:
+
+- premium retail advertising
+- clean modern brand aesthetics
+- photorealistic product photography
+- soft professional lighting
+- a neutral studio background
+- a centered commercial composition
+
+This structure provides a reusable way to create marketing prompts from product metadata rather than writing every prompt independently.
+
+### Negative Prompting
+
+A negative prompt was used to discourage common image-generation problems such as:
+
+- blur
+- low-quality output
+- distorted objects
+- duplicate objects
+- unwanted text
+- watermarks and logos
+- cluttered backgrounds
+
+This gives the creative module basic output-quality control.
+
+### Guidance and Reproducibility
+
+The generation settings used:
+
+- **Guidance scale:** 7.5
+- **Seed:** 42
+- **Batch size:** 1
+
+The fixed seed provides a reproducible reference for the approved marketing asset when the same model, environment, prompt, and generation settings are used.
+
+### Generated Marketing Asset
+
+The generated Day 15 image is saved as:
+
+`models/day15_marketing_outputs/marketing_asset_seed42.png`
+
+The generated visual depicts a clean, minimal retail showroom scene with a light neutral interior, reflective grey flooring, clothing/display racks positioned toward both sides, and a dark central rectangular display framed by a bright border.
+
+The image successfully demonstrates the intended clean retail-advertising aesthetic and provides a concrete visual artifact for the generative-AI increment.
+
+The result also highlights an important limitation: the pretrained model produced a convincing retail environment, but the central subject is generic rather than a precise representation of a specific RetailMind product. Stronger product metadata, image conditioning, or brand/product-specific fine-tuning would be required for production-level product fidelity.
+
+### Prompt Library
+
+A small reusable prompt library was created with three campaign styles:
+
+- `studio` - clean studio product photography
+- `lifestyle` - modern lifestyle retail advertising
+- `seasonal` - seasonal/festive campaign imagery
+
+The prompt library is saved as:
+
+`models/day15_marketing_outputs/prompt_library.json`
+
+This allows future RetailMind campaign imagery to reuse approved prompt structures rather than creating prompts from scratch.
+
+### Reusable Creative Module
+
+The notebook packages generation into:
+
+`generate_marketing_image(style_name, seed)`
+
+The function accepts a prompt-library style and seed, applies the common generation controls, generates the image, and saves the resulting marketing asset.
+
+This creates the first reusable image-generation interface for RetailMind's creative workflow.
+
+### Saved Artifacts
+
+The completed notebook verified the following Day 15 artifacts successfully:
+
+- `models/day15_marketing_outputs/marketing_asset_seed42.png`
+- `models/day15_marketing_outputs/prompt_library.json`
+- `models/day15_marketing_manifest.json`
+
+The final verification output reported:
+
+`Day 15 completed successfully.`
+
+### Connection to Earlier Increments
+
+Earlier RetailMind increments developed customer analytics, computer vision, forecasting, image augmentation, NLP, BERT-based text intelligence, and an LLM support assistant.
+
+Day 15 extends the platform into generative visual content by adding a marketing-image generation module that can turn structured retail metadata and approved prompt styles into campaign concepts.
+
+### Business Value
+
+The creative module provides a foundation for faster retail marketing ideation and asset prototyping.
+
+Potential uses include:
+
+- campaign concept generation
+- product-advertising mockups
+- seasonal creative exploration
+- lifestyle-image concepts
+- rapid variation of approved marketing styles
+
+Reusable prompts and fixed seeds also make creative experimentation more controlled and repeatable.
+
+### Limitations and Open Blockers
+
+The current model is a general pretrained Stable Diffusion model rather than a RetailMind-specific or product-specific generator.
+
+The generated image demonstrates a convincing retail environment, but precise product identity and brand fidelity are limited.
+
+A production version would benefit from:
+
+- richer product metadata
+- product-reference image conditioning
+- brand-specific prompt templates
+- stronger product-fidelity checks
+- human approval before marketing use
+- model fine-tuning or controlled generation for specific catalog products
+
+### Day 15 Conclusion
+
+Day 15 successfully added generative marketing imagery to RetailMind using Stable Diffusion with TensorFlow/Keras.
+
+The notebook generated and displayed a retail marketing visual, controlled generation with a negative prompt and guidance scale, used seed **42** for reproducibility, saved a reusable prompt library, packaged the workflow into a creative generation function, and verified all required project artifacts.
