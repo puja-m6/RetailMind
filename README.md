@@ -1465,3 +1465,105 @@ A production version would benefit from:
 Day 15 successfully added generative marketing imagery to RetailMind using Stable Diffusion with TensorFlow/Keras.
 
 The notebook generated and displayed a retail marketing visual, controlled generation with a negative prompt and guidance scale, used seed **42** for reproducibility, saved a reusable prompt library, packaged the workflow into a creative generation function, and verified all required project artifacts.
+
+## Day 16 - Image Variations and Promotional Video
+
+Day 16 extends RetailMind's Day 15 generative marketing workflow by creating two image-to-image variations of an existing retail showroom image and assembling a short promotional video.
+
+### Objective
+
+- Use an existing marketing image as input to pretrained Stable Diffusion img2img.
+- Experiment with transformation strength and guidance scale to balance fidelity and creativity.
+- Display and compare the generated variations.
+- Create a short promotional clip from interpolated frames.
+- Save the images, video, and generation settings as reusable creative assets.
+
+### Input Image
+
+The starting asset was the Day 15 retail marketing image:
+
+`models/day15_marketing_outputs/marketing_asset_seed42.png`
+
+The image shows a minimalist retail showroom and was retrieved from the existing RetailMind GitHub repository for the Google Colab run.
+
+### Model and Generation Settings
+
+The notebook uses a pretrained Stable Diffusion v1.5 image-to-image pipeline through Hugging Face Diffusers on a GPU runtime.
+
+The retail showroom prompt emphasizes a premium modern fashion showroom, clothing displays, soft studio lighting, and clean retail advertising photography. A negative prompt discourages blur, poor quality, text, watermarks, and distorted objects.
+
+| Setting | Variation 1 | Variation 2 |
+|---|---:|---:|
+| img2img strength | 0.25 | 0.55 |
+| Guidance scale | 7.0 | 7.0 |
+| Seed | 42 | 42 |
+| Inference steps | 25 | 25 |
+
+Lower strength generally retains more of the original image, while higher strength allows stronger changes. The guidance scale was kept constant, so this experiment compares the effect of **strength**, not different guidance values.
+
+### Generated Image Variations
+
+**Variation 1 (strength 0.25)**
+
+The first image preserves a sparse, minimalist clothing showroom with pale walls, reflective grey flooring, dark rectangular display panels, and clothing racks at the left and right edges. The ceiling and rear wall remain relatively simple.
+
+![Variation 1: lower-strength showroom image](models/day16_variations/variation_1.png)
+
+**Variation 2 (strength 0.55)**
+
+The second image retains the overall showroom layout and side clothing racks but introduces more ceiling fixtures, branching decorative structures on the rear wall, warmer wooden display details, and more pronounced floor tiling.
+
+![Variation 2: higher-strength showroom image](models/day16_variations/variation_2.png)
+
+**Observation:** The higher-strength image shows more creative reinterpretation while retaining the retail setting. Neither variation clearly depicts a specific individual catalog product, so product fidelity remains a limitation.
+
+### Short Promotional Video
+
+The notebook creates a short promotional MP4 by interpolating between the original Day 15 image and the two generated variations.
+
+- Method: image crossfades using interpolated frames
+- Frame rate: **8 fps**
+- Output: `models/day16_variations/promo_clip.mp4`
+
+The result is a transition-based promo concept, **not AI-generated object motion**.
+
+[Open the promotional video](models/day16_variations/promo_clip.mp4)
+
+### Saved Artifacts
+
+The completed notebook verified:
+
+```text
+models/day16_variations/
+├── variation_1.png
+├── variation_2.png
+├── promo_clip.mp4
+└── day16_manifest.json
+```
+
+The final output confirmed:
+
+```text
+Day 16 completed successfully.
+```
+
+The manifest records the input image, model, prompt, negative prompt, strength and guidance settings, seed, and saved asset paths.
+
+### Connection to Day 15
+
+Day 15 generated an initial marketing image using a metadata-based prompt and a fixed seed. Day 16 reuses that image as an img2img starting point, explores alternative visual treatments, and turns the still assets into a short promotional clip.
+
+### Business Value
+
+This workflow can help retail teams explore multiple campaign directions from an existing approved concept, compare visual alternatives, and prepare simple promotional content without starting from a new image for every variation.
+
+### Limitations and Open Blockers
+
+- The starting asset is a generic showroom, not a verified product-specific catalog image.
+- Only two strength values were tested; guidance was held constant at 7.0.
+- The MP4 uses frame interpolation/crossfades rather than a video-generation diffusion model.
+- Brand consistency and product fidelity require human review before production use.
+
+### Day 16 Conclusion
+
+Day 16 successfully extended RetailMind's creative module with Stable Diffusion img2img variations and a short promotional video. Two image variations were generated at strengths **0.25** and **0.55**, with guidance scale **7.0** and seed **42**. Both images, the promotional MP4, and the generation manifest were saved and verified.

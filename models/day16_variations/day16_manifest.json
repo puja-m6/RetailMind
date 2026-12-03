@@ -1,0 +1,22 @@
+{
+  "source_image": "/content/models/day15_marketing_outputs/marketing_asset_seed42.png",
+  "model": "stable-diffusion-v1-5 img2img",
+  "prompt": "premium modern fashion showroom, elegant clothing displays, soft studio lighting, clean retail advertising photograph",
+  "negative_prompt": "blurry, low quality, text, watermark, distorted objects",
+  "settings": [
+    {
+      "strength": 0.25,
+      "guidance_scale": 7.0
+    },
+    {
+      "strength": 0.55,
+      "guidance_scale": 7.0
+    }
+  ],
+  "variations": [
+    "/content/models/day16_variations/variation_1.png",
+    "/content/models/day16_variations/variation_2.png"
+  ],
+  "promo_video": "/content/models/day16_variations/promo_clip.mp4",
+  "seed": 42
+}
