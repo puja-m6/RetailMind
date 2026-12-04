@@ -1567,3 +1567,113 @@ This workflow can help retail teams explore multiple campaign directions from an
 ### Day 16 Conclusion
 
 Day 16 successfully extended RetailMind's creative module with Stable Diffusion img2img variations and a short promotional video. Two image variations were generated at strengths **0.25** and **0.55**, with guidance scale **7.0** and seed **42**. Both images, the promotional MP4, and the generation manifest were saved and verified.
+
+# RetailMind | Day 17: Multimodal Product Search and Voice Support
+
+## Overview
+
+Day 17 explores multimodal retail assistance through a small fashion-product catalog. The notebook demonstrates text-to-image product retrieval, image-to-image similarity search, and a spoken customer-support response generated with text-to-speech (TTS).
+
+## Features
+
+- **Fashion catalog:** Loads 20 product images in JPG/PNG format.
+- **Text-based search:** Uses CLIP image and text embeddings to retrieve visually related catalog items from a written query.
+- **Image-based search:** Finds similar catalog products using an image as the query.
+- **Voice support:** Converts a sample delivery-support reply into playable audio using `facebook/mms-tts-eng`.
+- **Output validation:** Saves and checks the audio output and a JSON manifest.
+
+## Demonstrated Results
+
+### 1. Product catalog
+
+The notebook loaded **20 catalog images**, including dresses, shirts, and jeans. A preview displays sample products before embedding and retrieval.
+
+### 2. Text-to-image search
+
+For the query **`brown casual shirt`**, the displayed top matches were:
+
+| Rank | Product | Displayed similarity |
+|---|---|---:|
+| 1 | `brown_shirt.jpg` | 3.614 |
+| 2 | `green_tshirt.jpg` | 3.040 |
+| 3 | `white_shirt.jpg` | 2.963 |
+
+The top result matches the requested brown shirt, while lower-ranked results are related clothing items. The values are reported as displayed by the notebook, without assuming they are normalized probabilities.
+
+### 3. Image-to-image search
+
+Using a **black dress** as the query image, the displayed results were:
+
+| Rank | Product | Displayed similarity |
+|---|---|---:|
+| 1 | `black_dress.jpg` | 11.089 |
+| 2 | `red_dress.jpg` | 9.666 |
+| 3 | `blue_dress.jpg` | 9.397 |
+
+The results demonstrate retrieval of visually related dresses. The first match is the same black dress used as the query.
+
+### 4. Voice-based support reply
+
+The notebook generates speech for this sample response:
+
+> Hello! Standard delivery usually takes three to seven business days. Please use your order tracking link for the latest status.
+
+- **TTS model:** `facebook/mms-tts-eng`
+- **Saved audio:** `day17_outputs/support_reply.wav`
+- **Format:** WAV
+- **Playback:** Audio player displayed in the notebook
+
+### 5. Completion checks
+
+The notebook confirmed both output files exist:
+
+- `day17_outputs/support_reply.wav`
+- `day17_outputs/day17_manifest.json`
+
+The final cell printed **`Day 17 completed successfully.`**
+
+## Technologies Used
+
+- Python and Jupyter / Google Colab
+- CLIP for multimodal image-text embeddings and retrieval
+- PyTorch and Hugging Face Transformers for TTS inference
+- Pillow for loading and previewing product images
+- NumPy for array-based processing
+
+## Output Structure
+
+```text
+day17_outputs/
+├── support_reply.wav
+└── day17_manifest.json
+```
+
+The displayed Colab output path was `/content/models/day17_outputs/`. The catalog image folder and notebook filename should follow the actual repository layout.
+
+## How to Run
+
+1. Open the Day 17 notebook in an environment with the dependencies used by its cells installed.
+2. Make the fashion catalog images available at the directory configured in the notebook.
+3. Run the cells in order to load the catalog and CLIP embeddings.
+4. Run the text and image search examples.
+5. Run the TTS cell to generate and play `support_reply.wav`.
+6. Check the final manifest and output-file validation cell.
+
+Model downloads may require internet access on the first run.
+
+## Business Value
+
+- **Product discovery:** Customers can search a catalog using natural-language descriptions or reference images.
+- **Accessible support:** Spoken replies offer an alternative to reading text-only responses.
+- **Reusable outputs:** Audio and a manifest can be retained as evidence of a completed notebook run.
+
+## Limitations
+
+- The demonstration uses a small 20-image catalog, not a production inventory.
+- Search results are examples, not a quantitative evaluation of retrieval accuracy.
+- The support reply is a fixed sample message; live order tracking is not demonstrated.
+- The screenshots confirm output generation, but not a production deployment.
+
+## Conclusion
+
+Day 17 combines visual product retrieval with speech generation in a compact retail-assistant demonstration. The notebook successfully loads the catalog, retrieves related items from text and image queries, generates a spoken support response, and verifies its saved outputs.

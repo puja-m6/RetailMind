@@ -1,0 +1,30 @@
+{
+  "module": "RetailMind Voice and Multimodal Search",
+  "tts_model": "facebook/mms-tts-eng",
+  "clip_model": "openai/clip-vit-base-patch32",
+  "catalog_image_count": 20,
+  "catalog_files": [
+    "black_dress.jpg",
+    "black_jeans.jpg",
+    "black_tshirt.jpg",
+    "blue_dress.jpg",
+    "blue_jeans.jpg",
+    "blue_shirt.jpg",
+    "blue_shoes.jpg",
+    "brown_shirt.jpg",
+    "brown_shoes.jpg",
+    "brown_trousers.jpg",
+    "green_dataset.jpg",
+    "green_shirt.jpg",
+    "green_tshirt.jpg",
+    "pink_shoes.jpg",
+    "pink_trousers.jpg",
+    "red_dress.jpg",
+    "red_tshirt.jpg",
+    "white_shirt.jpg",
+    "white_shoes.jpg",
+    "white_tshirt.jpg"
+  ],
+  "voice_output": "models/day17_outputs/support_reply.wav",
+  "day16_dependency": false
+}
